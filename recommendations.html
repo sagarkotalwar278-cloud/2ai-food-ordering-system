@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Recommendations - Foodie</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🍔 Foodie
+    </div>
+
+    <div class="nav-links">
+        <a href="/home">Home</a>
+        <a href="/cart">Cart 🛒</a>
+        <a href="/orders">Orders</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+
+<section class="menu-section">
+
+    <h1>🤖 AI Recommended For You</h1>
+
+    <p>
+        Based on your food preferences and previous orders.
+    </p>
+
+    <div class="food-grid">
+
+        {% for food in foods %}
+
+        <div class="food-card">
+
+            <div class="food-image">
+                {{ food["emoji"] }}
+            </div>
+
+            <h3>
+                {{ food["name"] }}
+            </h3>
+
+            <p>
+                {{ food["description"] }}
+            </p>
+
+            <div class="food-bottom">
+
+                <strong>
+                    ₹{{ food["price"] }}
+                </strong>
+
+                <a href="/add_to_cart/{{ food['id'] }}">
+                    <button>
+                        + Add
+                    </button>
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</body>
+</html>

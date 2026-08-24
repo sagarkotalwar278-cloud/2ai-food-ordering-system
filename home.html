@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie - Home</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🍔 Foodie
+        </div>
+
+        <div class="nav-links">
+            <a href="/home">Home</a>
+            <a href="/cart">Cart 🛒</a>
+            <a href="/smart-search">🤖 Smart Search</a>
+            <a href="/orders">Orders</a>
+            <a href="/chatbot">AI Chat 🤖</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Welcome Section -->
+    <section class="hero">
+
+        <div>
+            <h1>
+                Delicious food,<br>
+                delivered to you.
+            </h1>
+
+            <p>
+                Discover your next favourite meal with our
+                AI-powered recommendations.
+            </p>
+
+            <button onclick="document.querySelector('.menu-section').scrollIntoView()">
+                Explore Menu
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- Food Menu -->
+    <section class="menu-section">
+
+        <div class="section-title">
+
+            <div>
+                <h2>Popular Food</h2>
+
+                <p>
+                    Hello, {{ name }}! Choose something delicious.
+                </p>
+            </div>
+
+            <input
+                type="text"
+                id="searchFood"
+                placeholder="🔍 Search food..."
+                onkeyup="searchFood()"
+            >
+
+        </div>
+
+
+        <!-- Food Cards -->
+        <div class="food-grid" id="foodGrid">
+
+            {% for food in foods %}
+
+            <div class="food-card">
+
+                <div class="food-image">
+                    {{ food["emoji"] }}
+                </div>
+
+                <h3>
+                    {{ food["name"] }}
+                </h3>
+
+                <p>
+                    {{ food["description"] }}
+                </p>
+
+                <div class="food-bottom">
+
+                    <strong>
+                        ₹{{ food["price"] }}
+                    </strong>
+
+                    <a href="/add_to_cart/{{ food['id'] }}">
+                        <button>
+                            + Add
+                        </button>
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- AI Recommendation -->
+    <section class="ai-box">
+
+        <div>
+
+            <h2>
+                🤖 AI Recommendation
+            </h2>
+
+            <p>
+                Not sure what to order?
+                Let AI help you choose!
+            </p>
+
+        </div>
+
+        <a href="/recommendations">
+    <button>
+        Get Recommendation 🤖
+    </button>
+</a>
+
+    </section>
+
+
+    <!-- Simple Search Script -->
+    <script>
+
+        function searchFood() {
+
+            let input =
+                document.getElementById("searchFood")
+                .value
+                .toLowerCase();
+
+            let cards =
+                document.querySelectorAll(".food-card");
+
+            cards.forEach(function(card) {
+
+                let name =
+                    card.querySelector("h3")
+                    .innerText
+                    .toLowerCase();
+
+                if (name.includes(input)) {
+
+                    card.style.display = "";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

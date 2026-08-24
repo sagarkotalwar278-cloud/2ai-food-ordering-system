@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Smart Food Search</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .search-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .food-card {
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .food-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .ai-title {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .hint {
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="search-container">
+
+        <h1 class="ai-title">🤖 AI Smart Food Search</h1>
+
+        <p class="hint">
+            Tell us what you want to eat and AI will find suitable food.
+        </p>
+
+        <form method="POST" class="search-box">
+
+            <input
+                type="text"
+                name="query"
+                placeholder="Example: spicy food under 200"
+                value="{{ query }}"
+                required
+            >
+
+            <button type="submit">
+                🔍 Search
+            </button>
+
+        </form>
+
+        {% if query %}
+            <h2>Results for "{{ query }}"</h2>
+        {% endif %}
+
+        {% if foods %}
+
+            {% for food in foods %}
+
+                <div class="food-card">
+
+                    <h3>{{ food["name"] }}</h3>
+
+                    <p>{{ food["description"] }}</p>
+
+                    <p>
+                        Category:
+                        <strong>{{ food["category"] }}</strong>
+                    </p>
+
+                    <p class="price">
+                        ₹{{ food["price"] }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% elif query %}
+
+            <p>
+                😕 No matching food found.
+                Try another search.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

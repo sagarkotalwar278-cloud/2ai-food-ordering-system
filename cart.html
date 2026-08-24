@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie - Cart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🍔 Foodie
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/home">Home</a>
+
+        <a href="/cart">
+            Cart 🛒
+        </a>
+
+        <a href="/orders">
+            Orders
+        </a>
+        <a href="/chatbot">AI Chat 🤖</a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="cart-section">
+
+    <h1>🛒 Your Cart</h1>
+
+    {% if foods %}
+
+        <div class="cart-list">
+
+            {% for food in foods %}
+
+            <div class="cart-item">
+
+                <div class="cart-food">
+
+                    <span class="cart-emoji">
+                        {{ food["emoji"] }}
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            {{ food["name"] }}
+                        </h3>
+
+                        <p>
+                            {{ food["description"] }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <strong>
+                    ₹{{ food["price"] }}
+                </strong>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="cart-summary">
+
+            <h2>
+                Total: ₹{{ total }}
+            </h2>
+
+            <form method="POST"
+                  action="/place_order">
+
+                <button class="order-btn"
+                        type="submit">
+
+                    Place Order 🍽️
+
+                </button>
+
+            </form>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <div>
+                🛒
+            </div>
+
+            <h2>
+                Your cart is empty
+            </h2>
+
+            <p>
+                Add some delicious food to your cart!
+            </p>
+
+            <a href="/home">
+                <button class="order-btn">
+                    Explore Menu
+                </button>
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+</body>
+</html>

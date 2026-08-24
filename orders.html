@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie - My Orders</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🍔 Foodie
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/home">Home</a>
+
+        <a href="/cart">
+            Cart 🛒
+        </a>
+
+        <a href="/orders">
+            Orders
+        </a>
+        <a href="/chatbot">AI Chat 🤖</a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="orders-section">
+
+    <h1>📦 My Orders</h1>
+
+    <p class="order-subtitle">
+        Track your food orders
+    </p>
+
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-header">
+
+                <div>
+                    <h3>
+                        Order #{{ order["id"] }}
+                    </h3>
+
+                    <p>
+                        {{ order["food_items"] }}
+                    </p>
+                </div>
+
+                <strong>
+                    ₹{{ order["total"] }}
+                </strong>
+
+            </div>
+
+
+            <div class="order-status">
+
+                <span class="
+                    {% if order['status'] == 'Delivered' %}
+                        status delivered
+                    {% elif order['status'] == 'Preparing' %}
+                        status preparing
+                    {% else %}
+                        status pending
+                    {% endif %}
+                ">
+
+                    {{ order["status"] }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+
+            <div>📦</div>
+
+            <h2>
+                No orders yet
+            </h2>
+
+            <p>
+                Your placed orders will appear here.
+            </p>
+
+            <a href="/home">
+                <button class="order-btn">
+                    Order Food
+                </button>
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+</body>
+</html>

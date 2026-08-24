@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">🍔 Foodie</div>
+
+    <div class="nav-links">
+        <a href="/home">Home</a>
+        <a href="/cart">Cart 🛒</a>
+        <a href="/orders">Orders</a>
+        <a href="/chatbot">AI Chat 🤖</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+<section class="chat-section">
+
+    <div class="chat-box">
+
+        <h1>🤖 Foodie AI</h1>
+
+        <p>
+            Ask me what you should order!
+        </p>
+
+        <div class="suggestions">
+            <span>Suggest food</span>
+            <span>Pizza</span>
+            <span>Vegetarian food</span>
+            <span>Food under 150</span>
+        </div>
+
+        {% if message %}
+
+        <div class="user-message">
+            You: {{ message }}
+        </div>
+
+        <div class="ai-message">
+            🤖 AI: {{ response }}
+        </div>
+
+        {% endif %}
+
+        <form method="POST" action="/chat">
+
+            <input
+                type="text"
+                name="message"
+                placeholder="Ask something..."
+                required
+            >
+
+            <button type="submit">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+</body>
+</html>
